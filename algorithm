@@ -1,0 +1,41 @@
+// Initialize counters
+length ← 0
+numWords ← 0
+numVowels ← 0
+
+// Temporary variables
+character ← ''
+isSpace ← TRUE   // To detect the start of a word
+
+// Read the first character
+READ(character)
+
+// Process each character until the period
+WHILE (character ≠ '.') DO
+    // Count total length
+    length ← length + 1
+    
+    // Check if it is a vowel
+    IF (character = 'a' OR character = 'e' OR character = 'i' OR character = 'o' OR character = 'u' OR
+        character = 'A' OR character = 'E' OR character = 'I' OR character = 'O' OR character = 'U') THEN
+        numVowels ← numVowels + 1
+    END IF
+    
+    // Detect words
+    IF (character = ' ') THEN
+        isSpace ← TRUE
+    ELSE
+        IF (isSpace = TRUE) THEN
+            numWords ← numWords + 1
+            isSpace ← FALSE
+        END IF
+    END IF
+    
+    // Read the next character
+    READ(character)
+END WHILE
+
+// Display results
+WRITE("Length of the sentence: ", length)
+WRITE("Number of words: ", numWords)
+WRITE("Number of vowels: ", numVowels)
